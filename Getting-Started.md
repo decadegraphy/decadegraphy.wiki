@@ -30,3 +30,27 @@ Quit the server with CONTROL-C.
 </pre>
 
 在执行`npm run watch`前访问Django开发服务器的页面会提示 `Error reading webpack-stats.json`
+
+## Database
+
+默认开发环境数据库是sqlite，[名称decadegraphy.db](https://github.com/decadegraphy/decadegraphy/blob/master/config/settings/base.py#L120)。生产环境使用mysql数据库，安装官方源的[mariadb-server](https://github.com/decadegraphy/ansible/blob/master/roles/mysql/tasks/main.yaml#L3)。
+
+使用Django [Migrations](https://docs.djangoproject.com/en/1.10/topics/migrations/)操作数据库。
+
+<pre>
+$ python3 manage.py makemigrations
+$ python3 manage.py migrate
+</pre>
+
+如果要使用[Django admin site](https://docs.djangoproject.com/en/1.10/ref/contrib/admin/)，需要创建superuser：
+
+<pre>
+$ python3 manage.py createsuperuser
+</pre>
+
+## django-allauth
+
+登录Django admin site，添加Social Provider，访问`http://127.0.0.1:8000/admin/`，输入Client id/Secret key：
+![django-allauth](http://res.cloudinary.com/dgcdn/image/upload/c_scale,w_680/documents/sc-django-admin-site-django-allauth.png)
+
+引导用户访问`/accounts/{PROVIDER}/login/?process=login`进行OAuth授权。
