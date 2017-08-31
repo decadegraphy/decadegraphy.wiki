@@ -50,7 +50,8 @@ $ python3 manage.py createsuperuser
 
 ## django-allauth
 
-登录Django admin site，添加Social Provider，访问`http://127.0.0.1:8000/admin/`，输入Client id/Secret key：
+访问`/admin/`，登录Django admin site，选择`Social Account -> Social applications -> Add social application`，输入Client id/Secret key，添加Social application：
+
 ![django-allauth](http://res.cloudinary.com/dgcdn/image/upload/c_scale,w_680/documents/sc-django-admin-site-django-allauth.png)
 
 引导用户访问`/accounts/{PROVIDER}/login/?process=login`进行OAuth授权。
